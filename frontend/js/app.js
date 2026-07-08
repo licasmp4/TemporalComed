@@ -203,7 +203,8 @@ function renderHumor(b) {
 function setMood(cat, temp) {
   const extra = temp >= 32 ? ' hot' : temp <= 12 ? ' cold' : '';
   $('#mascot').className = `mascot ${cat}${extra}`;
-  document.body.className = `w-${cat}`;
+  // calor/frio extremo mandam mais que a categoria na cor do site
+  document.body.className = `w-${cat}${temp >= 32 ? ' w-hot' : temp <= 12 ? ' w-cold' : ''}`;
 }
 
 const CLOUD_SVG = `<svg width="120" height="52" viewBox="0 0 120 52">

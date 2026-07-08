@@ -100,24 +100,35 @@
               <ellipse class="m-shadow" cx="110" cy="226" rx="52" ry="9"/>
               <g class="m-float">
                 <g class="m-umbrella">
-                  <line x1="172" y1="36" x2="172" y2="118"/>
-                  <path class="m-umbrella-top" d="M120 46 Q172 -12 224 46 Q211 33 198 46 Q185 31 172 46 Q159 31 146 46 Q133 33 120 46 Z"/>
+                  <circle class="m-umbrella-tip" cx="190" cy="16" r="5"/>
+                  <line x1="190" y1="20" x2="190" y2="126"/>
+                  <path class="m-umbrella-top" d="M136 52 Q190 -12 244 52 Q231 38 218 52 Q204 36 190 52 Q176 36 162 52 Q148 38 136 52 Z"/>
                 </g>
-                <line class="m-leg" x1="90" y1="202" x2="90" y2="220"/>
-                <line class="m-leg" x1="130" y1="202" x2="130" y2="220"/>
-                <line class="m-arm m-arm-l" x1="54" y1="142" x2="30" y2="162"/>
-                <line class="m-arm m-arm-r" x1="166" y1="142" x2="190" y2="162"/>
+                <line class="m-leg" x1="90" y1="200" x2="90" y2="216"/>
+                <line class="m-leg" x1="130" y1="200" x2="130" y2="216"/>
+                <ellipse class="m-foot" cx="88" cy="219" rx="9" ry="5"/>
+                <ellipse class="m-foot" cx="132" cy="219" rx="9" ry="5"/>
+                <g class="m-arm m-arm-l"><path d="M56 148 Q34 156 30 170"/><circle class="m-hand" cx="30" cy="172" r="6.5"/></g>
+                <g class="m-arm m-arm-r"><path d="M164 148 Q186 156 190 170"/><circle class="m-hand" cx="190" cy="172" r="6.5"/></g>
+                <g class="m-arm m-arm-wave"><path d="M164 146 Q184 138 190 118"/><circle class="m-hand" cx="191" cy="116" r="6.5"/></g>
+                <g class="m-arm m-arm-hold"><path d="M164 146 Q182 138 188 124"/><circle class="m-hand" cx="189" cy="122" r="6.5"/></g>
                 <rect class="m-body" x="50" y="55" width="120" height="150" rx="58"/>
                 <g class="m-beanie">
                   <path d="M56 84 Q110 24 164 84 Z"/>
                   <rect x="52" y="76" width="116" height="18" rx="9"/>
                   <circle cx="110" cy="32" r="11"/>
                 </g>
-                <g class="m-eye m-eye-l"><circle cx="88" cy="115" r="7"/></g>
-                <g class="m-eye m-eye-r"><circle cx="132" cy="115" r="7"/></g>
+                <line class="m-brow m-brow-l" x1="78" y1="99" x2="95" y2="96"/>
+                <line class="m-brow m-brow-r" x1="125" y1="96" x2="142" y2="99"/>
+                <g class="m-eye m-eye-l"><circle cx="88" cy="115" r="7"/><circle class="m-glint" cx="90.5" cy="112.5" r="2.3"/></g>
+                <g class="m-eye m-eye-r"><circle cx="132" cy="115" r="7"/><circle class="m-glint" cx="134.5" cy="112.5" r="2.3"/></g>
                 <circle class="m-cheek" cx="72" cy="137" r="8"/>
                 <circle class="m-cheek" cx="148" cy="137" r="8"/>
                 <path class="m-mouth m-smile" d="M92 142 Q110 160 128 142"/>
+                <g class="m-mouth m-open">
+                  <path class="m-open-mouth" d="M92 140 Q110 170 128 140 Z"/>
+                  <path class="m-tongue" d="M100 150 Q110 163 120 150 Q110 156 100 150 Z"/>
+                </g>
                 <path class="m-mouth m-worry" d="M92 152 Q101 143 110 152 T128 152"/>
                 <circle class="m-mouth m-shock" cx="110" cy="152" r="9"/>
                 <g class="m-shades">
@@ -188,12 +199,13 @@
         <p class="footer-logo">HUMOR<span>TEMPO</span> 🌦️</p>
         <p>Feito com café, sarcasmo e APIs alheias.</p>
         <ul class="credits">
-          <li>📍 Estados e cidades: <strong>API IBGE</strong></li>
-          <li>🛰️ Previsão e geolocalização: <strong>Open-Meteo</strong></li>
-          <li>🎤 Piadas sob demanda: <strong>Groq</strong></li>
-          <li>👨‍💻 Desenvolvido por <strong>licasmp4</strong> + Claude</li>
+          <li>📍 Estados e cidades: <strong>API IBGE</strong> — contaram todas, juro</li>
+          <li>🛰️ Previsão e coordenadas: <strong>Open-Meteo</strong> — o satélite fofoqueiro</li>
+          <li>🎤 Piadas sob demanda: <strong>Groq</strong> — um robô que se acha engraçado (e às vezes é)</li>
+          <li>👨‍💻 Código: <a href="https://github.com/licasmp4" target="_blank" rel="noopener"><strong>licasmp4</strong></a> + Claude — um humano e um robô entraram num bar…</li>
         </ul>
-        <p class="disclaimer">* Se a previsão errar, a culpa é da atmosfera. Processos, favor encaminhar às nuvens.</p>
+        <p class="disclaimer">* Se a previsão errar, a culpa é da atmosfera. Processos, favor encaminhar às nuvens.<br>
+        ** Nenhuma nuvem foi ferida na produção deste site. Uma ou outra saiu chateada.</p>
       </div>
       <div class="footer-seal" aria-hidden="true">
         <svg viewBox="0 0 200 200" class="seal">

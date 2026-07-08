@@ -34,13 +34,16 @@ body {
   transition: background .8s ease;
 }
 
-/* fundo muda com o clima */
-body.w-rain  { --bg: #E3EBEF; }
-body.w-storm { --bg: #D8D3E8; }
-body.w-snow  { --bg: #EDF4FA; }
-body.w-cloud { --bg: #EEEDE4; }
-body.w-fog   { --bg: #E8E7DD; }
+/* tema muda com o clima — chuva/tempestade escurecem o site */
+:root { --soft: #FAF3E1; --sky: #d6ecff; }
 body.w-sun   { --bg: #FAF3E1; }
+body.w-cloud { --bg: #CFCDBE; --soft: #EDEBDE; --sky: #dfe1d9; }
+body.w-fog   { --bg: #C4C3B2; --soft: #E8E7D9; --sky: #d8d8cb; }
+body.w-snow  { --bg: #C7DBEA; --soft: #EAF3FA; --sky: #e6f1fb; }
+body.w-rain  { --bg: #8CA3B5; --soft: #E2EBF0; --sky: #b6c9d6; }
+body.w-storm { --bg: #524C6E; --soft: #E7E3F3; --sky: #8f89ad; color: #F2EFFA; }
+body.w-hot   { --bg: #FFC97E; --soft: #FFEED3; --sky: #ffe0ae; }
+body.w-cold  { --bg: #BFD8EA; --soft: #E6F1F9; --sky: #dcedfb; }
 
 ::selection { background: var(--yellow); }
 
@@ -51,6 +54,7 @@ h1, h2, h3, .btn, .logo { font-family: var(--font-display); }
 /* ═══ componentes base ═══ */
 .card {
   background: var(--paper);
+  color: var(--ink); /* cards ficam legíveis mesmo com tema escuro */
   border: var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -225,7 +229,8 @@ select:disabled { opacity: .55; cursor: not-allowed; }
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: linear-gradient(180deg, #d6ecff 0%, var(--paper) 80%);
+  background: linear-gradient(180deg, var(--sky) 0%, var(--paper) 80%);
+  transition: background .8s ease;
 }
 .scene { position: absolute; inset: 0; pointer-events: none; }
 
@@ -243,23 +248,34 @@ select:disabled { opacity: .55; cursor: not-allowed; }
 @keyframes floaty { 50% { transform: translateY(-10px); } }
 
 .m-body { fill: var(--yellow); stroke: var(--ink); stroke-width: 5; transition: fill .6s ease; }
-.m-leg, .m-arm { stroke: var(--ink); stroke-width: 7; }
+.m-leg { stroke: var(--ink); stroke-width: 7; }
+.m-foot { fill: var(--ink); }
+.m-arm path { fill: none; stroke: var(--ink); stroke-width: 7; }
+.m-hand { fill: var(--ink); }
+.m-arm-l { transform-box: fill-box; transform-origin: right top; animation: armIdle 3.2s ease-in-out infinite; }
+@keyframes armIdle { 50% { transform: rotate(7deg); } }
 .m-eye circle { fill: var(--ink); }
+.m-eye .m-glint { fill: #fff; }
 .m-eye { animation: blink 4.5s infinite; transform-box: fill-box; transform-origin: center; }
 .m-eye-r { animation-delay: .1s; }
 @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+.m-brow { stroke: var(--ink); stroke-width: 4.5; transform-box: fill-box; transform-origin: center; transition: transform .4s ease; }
 .m-cheek { fill: var(--pink); opacity: .75; }
 .m-mouth { fill: none; stroke: var(--ink); stroke-width: 5; }
 .m-shock { fill: var(--ink); stroke: none; }
+.m-open-mouth { fill: var(--ink); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.m-tongue { fill: var(--pink); stroke: none; }
 
 /* acessórios: escondidos por padrão */
-.m-umbrella, .m-beanie, .m-shades, .m-sweat, .m-worry, .m-shock { display: none; }
+.m-umbrella, .m-beanie, .m-shades, .m-sweat, .m-worry, .m-shock, .m-open,
+.m-arm-wave, .m-arm-hold { display: none; }
 
-/* guarda-chuva */
+/* guarda-chuva (balança em torno da mão) */
 .m-umbrella line { stroke: var(--ink); stroke-width: 6; }
 .m-umbrella-top { fill: var(--red); stroke: var(--ink); stroke-width: 5; }
-.m-umbrella { transform-box: fill-box; transform-origin: 172px 118px; animation: sway 2.4s ease-in-out infinite; }
-@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+.m-umbrella-tip { fill: var(--yellow); stroke: var(--ink); stroke-width: 4; }
+.m-umbrella { transform-box: fill-box; transform-origin: center bottom; animation: sway 2.6s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
 
 /* touca */
 .m-beanie path, .m-beanie rect { fill: var(--pink); stroke: var(--ink); stroke-width: 5; }
@@ -280,23 +296,30 @@ select:disabled { opacity: .55; cursor: not-allowed; }
 }
 
 /* humores */
-.mascot.sun   .m-shades { display: block; }
-.mascot.sun   .m-arm-r { transform-box: fill-box; transform-origin: 166px 142px; animation: wave 1.8s ease-in-out infinite; }
-@keyframes wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-50deg); } }
+.mascot.sun   .m-shades, .mascot.sun .m-open { display: block; }
+.mascot.sun   .m-smile, .mascot.sun .m-arm-r { display: none; }
+.mascot.sun   .m-arm-wave { display: block; transform-box: fill-box; transform-origin: left bottom; animation: wave 1.5s ease-in-out infinite; }
+@keyframes wave { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-18deg); } }
 .mascot.cloud .m-body { fill: #E3E2D6; }
 .mascot.fog   .m-body { fill: #DDDCCB; }
 .mascot.rain  .m-body { fill: var(--blue); }
 .mascot.rain  .m-umbrella, .mascot.storm .m-umbrella { display: block; }
+.mascot.rain  .m-arm-hold, .mascot.storm .m-arm-hold { display: block; }
+.mascot.rain  .m-arm-r, .mascot.storm .m-arm-r { display: none; }
 .mascot.rain  .m-worry { display: block; }
 .mascot.rain  .m-smile, .mascot.storm .m-smile { display: none; }
+.mascot.rain  .m-brow-l { transform: rotate(14deg); }
+.mascot.rain  .m-brow-r { transform: rotate(-14deg); }
 .mascot.storm .m-body { fill: var(--purple); }
 .mascot.storm .m-shock { display: block; }
+.mascot.storm .m-brow-l, .mascot.storm .m-brow-r { transform: translateY(-5px); }
 .mascot.storm .m-float { animation: shiver .18s linear infinite; }
 @keyframes shiver { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(2px); } }
 .mascot.snow  .m-body { fill: #EAF4FC; }
 .mascot.snow  .m-beanie, .mascot.cold .m-beanie { display: block; }
 .mascot.hot   .m-body { fill: var(--orange); }
-.mascot.hot   .m-sweat { display: block; }
+.mascot.hot   .m-sweat, .mascot.hot .m-open { display: block; }
+.mascot.hot   .m-smile { display: none; }
 
 /* ═══ card clima atual ═══ */
 .now-card { padding: 1.8rem; }
@@ -309,7 +332,7 @@ select:disabled { opacity: .55; cursor: not-allowed; }
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; }
 .stat {
-  background: var(--bg);
+  background: var(--soft);
   border: var(--border);
   border-radius: 12px;
   box-shadow: 3px 3px 0 var(--ink);
@@ -329,6 +352,7 @@ select:disabled { opacity: .55; cursor: not-allowed; }
 .sec { margin-top: 3.2rem; }
 .sec-title {
   display: inline-block;
+  color: var(--ink);
   font-size: clamp(1.25rem, 3vw, 1.7rem);
   background: var(--yellow);
   border: var(--border);
@@ -440,6 +464,8 @@ select:disabled { opacity: .55; cursor: not-allowed; }
 .footer-logo { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: .5rem; }
 .footer-logo span { color: transparent; -webkit-text-stroke: 1.5px var(--bg); }
 .credits { list-style: none; margin: .9rem 0; display: grid; gap: .3rem; font-size: .92rem; }
+.credits a { color: var(--yellow); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.credits a:hover { background: var(--yellow); color: var(--ink); border-radius: 4px; text-decoration: none; }
 .disclaimer { font-size: .78rem; opacity: .6; font-style: italic; }
 
 .footer-seal { width: 150px; }
