@@ -178,6 +178,52 @@ select:disabled { opacity: .55; cursor: not-allowed; }
   margin-bottom: .4rem;
 }
 
+/* busca global */
+.picker-divider {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  font-weight: 700;
+  font-size: .82rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: .75;
+  margin-top: .3rem;
+}
+.picker-divider::before, .picker-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 3px dashed rgba(26,26,26,.25);
+}
+.search-field { grid-column: 1 / -1; position: relative; }
+.suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  z-index: 30;
+  overflow: hidden;
+  animation: popIn .25s cubic-bezier(.2, 1.4, .4, 1);
+}
+.suggestion {
+  padding: .7rem .95rem;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  gap: .55rem;
+  align-items: baseline;
+  text-align: left;
+}
+.suggestion:hover { background: var(--yellow); }
+.suggestion + .suggestion { border-top: 2px dashed rgba(26,26,26,.2); }
+.suggestion small { opacity: .65; font-weight: 700; }
+
 /* ═══ ticker ═══ */
 .ticker-wrap {
   display: flex;

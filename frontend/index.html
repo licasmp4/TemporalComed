@@ -23,7 +23,7 @@
       <h2 id="introTitle">Bem-vindo ao <span class="hl-yellow">HumorTempo</span></h2>
       <p class="modal-sub">A única previsão do tempo com selo de qualidade duvidosa.</p>
       <ol class="intro-steps">
-        <li><span class="step-num">1</span><div><strong>Escolha estado e cidade.</strong> A lista vem direto do IBGE — sim, sua cidade existe oficialmente.</div></li>
+        <li><span class="step-num">1</span><div><strong>Escolha estado e cidade</strong> (lista oficial do IBGE) — ou digite qualquer lugar do mundo, de Tóquio a Chernobyl. 🌍</div></li>
         <li><span class="step-num">2</span><div><strong>Buscamos a previsão REAL</strong> no Open-Meteo via satélite. Essa parte é séria, juro.</div></li>
         <li><span class="step-num">3</span><div><strong>O Garoto do Tempo (IA da Groq)</strong> transforma tudo em boletim cômico + notícias urgentes de credibilidade zero.</div></li>
       </ol>
@@ -79,6 +79,11 @@
           <select id="selCidade" disabled><option value="">Escolha o estado antes 👆</option></select>
         </div>
         <button class="btn btn-primary btn-big" id="btnGo">VER PREVISÃO 🔮</button>
+        <div class="picker-divider">🌍 ou procure em qualquer canto do mundo</div>
+        <div class="search-field">
+          <input type="text" id="inputBusca" class="input" placeholder="Ex.: Tóquio, Paris, Chernobyl, Ilha de Páscoa…" autocomplete="off" spellcheck="false" aria-label="Buscar lugar no mundo">
+          <div class="suggestions hidden" id="suggestions"></div>
+        </div>
       </div>
     </section>
 

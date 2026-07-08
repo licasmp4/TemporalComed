@@ -134,12 +134,12 @@ async function forecast(geo) {
 }
 
 /* ═══ render ═══ */
-function renderAtual(cidade, uf, prev) {
+function renderAtual(nome, prev) {
   const c = prev.current;
   const [desc, emoji, cat] = wmo(c.weather_code);
   const chuvaHoje = prev.daily.precipitation_probability_max[0] ?? 0;
 
-  $('#nowCity').textContent = `${cidade} — ${uf}`;
+  $('#nowCity').textContent = nome;
   $('#nowTemp').textContent = `${Math.round(c.temperature_2m)}°`;
   $('#nowEmoji').textContent = emoji;
   $('#nowLabel').textContent = desc;
@@ -278,20 +278,73 @@ async function consultar() {
   showLoading(true);
   try {
     const geo = await geocode(cidade, state.estadoNome);
+    await consultarGeo(geo, `${cidade} — ${uf}`, { cidade, uf });
+  } catch (err) {
+    showLoading(false);
+    toast(err.userMsg || 'Deu ruim na atmosfera. Tenta de novo. ⚡');
+  }
+}
+
+async function consultarGeo(geo, nome, meta) {
+  showLoading(true);
+  try {
     const prev = await forecast(geo);
 
-    renderAtual(cidade, uf, prev);
+    renderAtual(nome, prev);
     renderSemana(prev);
     $('#resultado').classList.remove('hidden');
     observeReveals();
     setTimeout(() => $('#resultado').scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
 
     showLoading(false);
-    await pedirHumor(cidade, uf);
+    await pedirHumor(meta.cidade, meta.uf);
   } catch (err) {
     showLoading(false);
     toast(err.userMsg || 'Deu ruim na atmosfera. Tenta de novo. ⚡');
   }
+}
+
+/* ═══ busca global (mundo todo) ═══ */
+const flagEmoji = cc => cc
+  ? String.fromCodePoint(...[...cc.toUpperCase()].map(c => 127397 + c.charCodeAt(0)))
+  : '🌍';
+
+function debounce(fn, ms) {
+  let t;
+  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
+}
+
+let sugestoes = [];
+let buscaSeq = 0;
+async function atualizarSugestoes() {
+  const q = $('#inputBusca').value.trim();
+  const box = $('#suggestions');
+  if (q.length < 2) { box.classList.add('hidden'); return; }
+  const seq = ++buscaSeq;
+  try {
+    const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=pt&format=json`);
+    const data = await r.json();
+    if (seq !== buscaSeq) return; // resposta atrasada, ignora
+    sugestoes = data.results || [];
+  } catch { sugestoes = []; }
+  if (!sugestoes.length) {
+    box.innerHTML = '<div class="suggestion">🤷 Nada encontrado. Esse lugar existe mesmo?</div>';
+    box.classList.remove('hidden');
+    return;
+  }
+  box.innerHTML = sugestoes.map((s, i) =>
+    `<div class="suggestion" data-i="${i}">${flagEmoji(s.country_code)} <strong>${s.name}</strong>
+     <small>${[s.admin1, s.country].filter(Boolean).join(', ')}</small></div>`).join('');
+  box.classList.remove('hidden');
+}
+
+function escolherSugestao(i) {
+  const s = sugestoes[i];
+  if (!s) return;
+  $('#suggestions').classList.add('hidden');
+  $('#inputBusca').value = s.name;
+  consultarGeo(s, `${flagEmoji(s.country_code)} ${s.name} — ${s.country || 'planeta Terra'}`,
+    { cidade: s.name, uf: s.country || 'mundo' });
 }
 
 async function pedirHumor(cidade, uf) {
@@ -393,6 +446,21 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   $('#btnGo').addEventListener('click', consultar);
   $('#selCidade').addEventListener('keydown', e => { if (e.key === 'Enter') consultar(); });
+
+  // busca global com autocomplete
+  const inputBusca = $('#inputBusca');
+  inputBusca.addEventListener('input', debounce(atualizarSugestoes, 350));
+  inputBusca.addEventListener('keydown', e => {
+    if (e.key === 'Enter') sugestoes.length ? escolherSugestao(0) : atualizarSugestoes();
+    if (e.key === 'Escape') $('#suggestions').classList.add('hidden');
+  });
+  $('#suggestions').addEventListener('click', e => {
+    const el = e.target.closest('.suggestion');
+    if (el?.dataset.i !== undefined) escolherSugestao(+el.dataset.i);
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.search-field')) $('#suggestions').classList.add('hidden');
+  });
 
   // easter egg: clicar no mascote
   $('#mascot').addEventListener('click', () => {
